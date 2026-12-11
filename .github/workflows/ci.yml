@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      # Also runs `bun run generate` and `wxt prepare` (postinstall).
+      - run: bun install --frozen-lockfile
+
+      - run: bun run compile
+      - run: bun run build
+      - run: bun run build:firefox

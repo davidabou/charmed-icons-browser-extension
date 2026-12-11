@@ -142,6 +142,8 @@ bun run zip              # store-ready zip (zip:firefox)
 
 To update the icons, move the submodule forward
 (`git -C vendor/charmed-icons pull origin main`) and run `bun run generate`.
+Dependabot also checks Charmed Icons every week and opens a
+`chore(icons): bump vendor/charmed-icons…` pull request when it has moved.
 
 <details>
   <summary>🌐 <code>bun run dev</code> says "No Chrome installations found"</summary>
