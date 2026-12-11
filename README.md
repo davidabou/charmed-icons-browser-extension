@@ -78,7 +78,7 @@ All four variants from the VS Code theme, recoloured with the upstream palettes.
 The extension is not on the stores yet: build it, then load it unpacked.
 
 ```sh
-git clone --recurse-submodules <this repo>
+git clone --recurse-submodules https://github.com/davidabou/charmed-icons-browser-extension.git
 cd charmed-icons-browser-extension
 bun install
 bun run build            # Chrome, Edge, Brave… → .output/chrome-mv3
