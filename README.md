@@ -131,6 +131,7 @@ a git submodule in `vendor/charmed-icons`. In a clone made without
 ```sh
 bun install              # also generates the icons
 bun run dev              # Chrome with hot reload (dev:firefox, dev:edge)
+bun run lint             # ESLint (antfu config), lint:fix to fix
 bun run compile          # type-check with vue-tsc
 bun run zip              # store-ready zip (zip:firefox)
 ```
@@ -153,13 +154,13 @@ local, git-ignored `web-ext.config.ts`
 ([docs](https://wxt.dev/guide/essentials/config/browser-startup)):
 
 ```ts
-import { defineWebExtConfig } from 'wxt';
+import { defineWebExtConfig } from 'wxt'
 
 export default defineWebExtConfig({
   binaries: {
-    chrome: 'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe',
-  },
-});
+    chrome: '/path/to/your/browser'
+  }
+})
 ```
 
 </details>
