@@ -13,7 +13,7 @@ export default defineConfig({
     name: 'Charmed Icons',
     description:
       'Charmed Icons for the file browsers of GitHub, GitLab, Gitea and Forgejo.',
-    homepage_url: 'https://github.com/littensy/charmed-icons',
+    homepage_url: 'https://github.com/davidabou/charmed-icons-browser-extension',
     permissions: ['storage'],
     web_accessible_resources: [
       {

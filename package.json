@@ -28,6 +28,14 @@
     "wxt": "^0.21.5"
   },
   "license": "MIT",
+  "homepage": "https://github.com/davidabou/charmed-icons-browser-extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidabou/charmed-icons-browser-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davidabou/charmed-icons-browser-extension/issues"
+  },
   "dependencies": {
     "vue": "^3.5.47"
   },
