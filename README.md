@@ -165,6 +165,27 @@ export default defineWebExtConfig({
 
 </details>
 
+## 🚀 Release
+
+Pushing a `v*` tag runs the Release workflow. It checks that the tag matches the
+`version` in `package.json`, lints, type-checks, builds the zips, attaches them to
+a GitHub release and submits them to the stores.
+
+```sh
+# set "version" in package.json to 0.2.0, then:
+git commit -am "chore(release): v0.2.0"
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+Each store step is skipped until its repository secrets are set
+([how to get them](https://wxt.dev/guide/essentials/publishing)):
+
+- Chrome Web Store: `CHROME_EXTENSION_ID`, `CHROME_CLIENT_ID`,
+  `CHROME_CLIENT_SECRET`, `CHROME_REFRESH_TOKEN`;
+- Firefox Add-ons: `FIREFOX_EXTENSION_ID` (`charmed-icons@davidabou`),
+  `FIREFOX_JWT_ISSUER`, `FIREFOX_JWT_SECRET`.
+
 ## 🔍 How it works
 
 The extension never reads file names from the page text. For each native icon, it

@@ -1,0 +1,59 @@
+name: Release
+
+# Runs when a version tag such as v0.2.0 is pushed.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+      CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+      CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+      CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+      FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
+      FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+      FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - name: Check that the tag matches package.json
+        run: |
+          version="$(jq -r .version package.json)"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      # Also runs `bun run generate` and `wxt prepare` (postinstall).
+      - run: bun install --frozen-lockfile
+
+      - run: bun run lint
+      - run: bun run compile
+      - run: bun run zip
+      - run: bun run zip:firefox
+
+      - name: Create the GitHub release
+        run: gh release create "$GITHUB_REF_NAME" .output/*.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # The store steps are skipped until their secrets are set.
+      - name: Submit to the Chrome Web Store
+        if: env.CHROME_EXTENSION_ID != ''
+        run: bunx wxt submit --chrome-zip .output/*-chrome.zip
+
+      - name: Submit to Firefox Add-ons
+        if: env.FIREFOX_EXTENSION_ID != ''
+        run: bunx wxt submit --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip
