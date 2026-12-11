@@ -224,5 +224,5 @@ The new icon is drawn as the background of the site's own `<svg>`, so React
 ---
 
 <p align="center">
-  Charmed Icons for browsers is released under the MIT License.
+  Charmed Icons for browsers is released under the <a href="LICENSE">MIT License</a>.
 </p>

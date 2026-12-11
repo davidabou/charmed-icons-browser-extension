@@ -7,7 +7,7 @@
  * - `src/generated/icon-map.json`: file name / extension / folder name → icon
  */
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, parse } from 'node:path';
 import { TinyColor } from '@ctrl/tinycolor';
 
@@ -90,6 +90,9 @@ for (const [variant, palette] of Object.entries(variants)) {
     ),
   );
 }
+
+// The MIT license of Charmed Icons must ship with its icons.
+await copyFile(join(upstream, 'LICENSE.md'), join(publicDir, 'LICENSE.md'));
 
 const fileNames: Record<string, string> = {};
 const fileExtensions: Record<string, string> = {};
