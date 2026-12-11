@@ -1,0 +1,38 @@
+{
+  "name": "charmed-icons-browser-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Charmed Icons for the file browsers of GitHub, GitLab, Gitea and Forgejo",
+  "type": "module",
+  "scripts": {
+    "generate": "bun scripts/generate-icons.ts",
+    "dev": "bun run generate && wxt",
+    "dev:firefox": "bun run generate && wxt -b firefox",
+    "dev:edge": "bun run generate && wxt -b edge",
+    "build": "bun run generate && wxt build",
+    "build:firefox": "bun run generate && wxt build -b firefox",
+    "zip": "bun run generate && wxt zip",
+    "zip:firefox": "bun run generate && wxt zip -b firefox",
+    "compile": "vue-tsc --noEmit",
+    "postinstall": "bun run generate && wxt prepare"
+  },
+  "devDependencies": {
+    "@ctrl/tinycolor": "^4.3.2",
+    "@types/bun": "^1.4.5",
+    "@wxt-dev/auto-icons": "^2.0.0",
+    "@wxt-dev/module-vue": "^1.0.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vue-tsc": "^3.4.1",
+    "web-ext": "^10.9.0",
+    "wxt": "^0.21.5"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "vue": "^3.5.47"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "sharp"
+  ]
+}

@@ -1,0 +1,13 @@
+[data-charmed-icon] {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  color: transparent !important;
+  fill: transparent !important;
+}
+
+/* GitHub release assets: keep the icon and the label apart. */
+.octicon-package[data-charmed-icon],
+.octicon-file-zip[data-charmed-icon] {
+  margin-right: 5px;
+}

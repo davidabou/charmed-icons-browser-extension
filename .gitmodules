@@ -1,0 +1,3 @@
+[submodule "vendor/charmed-icons"]
+	path = vendor/charmed-icons
+	url = https://github.com/littensy/charmed-icons
