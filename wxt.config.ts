@@ -1,13 +1,13 @@
-import { resolve } from 'node:path';
-import { defineConfig } from 'wxt';
-import { HOST_MATCHES } from './src/lib/providers/hosts';
+import { resolve } from 'node:path'
+import { defineConfig } from 'wxt'
+import { HOST_MATCHES } from './src/lib/providers/hosts'
 
 // See https://wxt.dev/api/reference/wxt/interfaces/inlineconfig.html
 export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-vue', '@wxt-dev/auto-icons'],
   autoIcons: {
-    baseIconPath: resolve('vendor/charmed-icons/assets/icon.png'),
+    baseIconPath: resolve('vendor/charmed-icons/assets/icon.png')
   },
   manifest: {
     name: 'Charmed Icons',
@@ -18,8 +18,8 @@ export default defineConfig({
     web_accessible_resources: [
       {
         resources: ['charmed/*'],
-        matches: HOST_MATCHES,
-      },
-    ],
-  },
-});
+        matches: HOST_MATCHES
+      }
+    ]
+  }
+})

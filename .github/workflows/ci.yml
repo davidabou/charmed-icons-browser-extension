@@ -23,6 +23,7 @@ jobs:
       # Also runs `bun run generate` and `wxt prepare` (postinstall).
       - run: bun install --frozen-lockfile
 
+      - run: bun run lint
       - run: bun run compile
       - run: bun run build
       - run: bun run build:firefox

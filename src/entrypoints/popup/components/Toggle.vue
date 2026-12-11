@@ -1,12 +1,12 @@
 <script setup lang="ts">
-defineProps<{ label: string }>();
-const checked = defineModel<boolean>({ required: true });
+defineProps<{ label: string }>()
+const checked = defineModel<boolean>({ required: true })
 </script>
 
 <template>
   <label class="switch" :title="label">
-    <input v-model="checked" type="checkbox" />
-    <span class="track" aria-hidden="true"></span>
+    <input v-model="checked" type="checkbox">
+    <span class="track" aria-hidden="true" />
     <span class="sr-only">{{ label }}</span>
   </label>
 </template>

@@ -1,40 +1,49 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import type { Variant, VariantSetting } from '@/lib/settings';
+import type { Variant, VariantSetting } from '@/lib/settings'
+import { computed } from 'vue'
 
 const props = defineProps<{
-  value: VariantSetting;
-  label: string;
-  hint: string;
-  outlined?: boolean;
-}>();
-const selected = defineModel<VariantSetting>({ required: true });
+  value: VariantSetting
+  label: string
+  hint: string
+  outlined?: boolean
+}>()
+const selected = defineModel<VariantSetting>({ required: true })
 
-const PREVIEW_ICONS = ['_folder', 'typescript', 'react', 'luau', 'json', 'markdown'];
+const PREVIEW_ICONS = [
+  '_folder',
+  'typescript',
+  'react',
+  'luau',
+  'json',
+  'markdown'
+]
 
 const previews = computed(() =>
   PREVIEW_ICONS.map((icon, index) => {
-    const variant: Variant =
-      props.value === 'auto'
+    const variant: Variant
+      = props.value === 'auto'
         ? index < PREVIEW_ICONS.length / 2
           ? 'base'
           : 'light'
-        : props.value;
-    const name = icon === '_folder' && props.outlined ? '_folder_open' : icon;
-    return `/charmed/${variant}/${name}.svg`;
-  }),
-);
+        : props.value
+    const name = icon === '_folder' && props.outlined
+      ? '_folder_open'
+      : icon
+    return `/charmed/${variant}/${name}.svg`
+  })
+)
 </script>
 
 <template>
   <label class="variant" :class="`variant-${value}`">
-    <input v-model="selected" type="radio" name="variant" :value="value" />
+    <input v-model="selected" type="radio" name="variant" :value="value">
     <span class="text">
       <strong>{{ label }}</strong>
       <small>{{ hint }}</small>
     </span>
     <span class="preview">
-      <img v-for="src in previews" :key="src" :src="src" alt="" width="16" height="16" />
+      <img v-for="src in previews" :key="src" :src="src" alt="" width="16" height="16">
     </span>
   </label>
 </template>

@@ -3,5 +3,5 @@ export const HOST_MATCHES = [
   '*://github.com/*',
   '*://gitlab.com/*',
   '*://gitea.com/*',
-  '*://codeberg.org/*',
-];
+  '*://codeberg.org/*'
+]
