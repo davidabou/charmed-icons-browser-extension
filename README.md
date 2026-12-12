@@ -193,7 +193,8 @@ Each store step is skipped until its repository secrets are set:
 - Firefox Add-ons: `FIREFOX_JWT_ISSUER` and `FIREFOX_JWT_SECRET`, from
   [Manage API Keys](https://addons.mozilla.org/developers/addon/api/key/).
 
-The extension and publisher IDs are set in the workflow.
+The extension IDs are set in the workflow, and the Chrome publisher ID in the
+`CHROME_PUBLISHER_ID` repository variable.
 
 ## 🔍 How it works
 
