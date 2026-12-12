@@ -75,7 +75,7 @@ All four variants from the VS Code theme, recoloured with the upstream palettes.
 
 ## 📦 Installation
 
-[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/fbombchbcidamjmegbfepandepcklbcp?style=for-the-badge&logo=googlechrome&logoColor=white&label=Chrome%20Web%20Store&color=4285F4)](https://chromewebstore.google.com/detail/charmed-icons/fbombchbcidamjmegbfepandepcklbcp)
+<a href="https://chromewebstore.google.com/detail/charmed-icons/fbombchbcidamjmegbfepandepcklbcp"><img src=".github/assets/chrome-web-store.png" alt="Available in the Chrome Web Store" width="206" /></a>
 
 Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/charmed-icons/fbombchbcidamjmegbfepandepcklbcp)
 in Chrome, Edge, Brave and other Chromium browsers. The Firefox version is under
