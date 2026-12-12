@@ -12,11 +12,12 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
-      CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
-      CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
-      CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
-      FIREFOX_EXTENSION_ID: ${{ secrets.FIREFOX_EXTENSION_ID }}
+      CHROME_API_VERSION: v2
+      CHROME_EXTENSION_ID: fbombchbcidamjmegbfepandepcklbcp
+      CHROME_PUBLISHER_ID: 25a57b4c-7874-4067-9bd3-51118e74afcc
+      CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+      CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
+      FIREFOX_EXTENSION_ID: charmed-icons@davidabou
       FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
       FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
     steps:
@@ -51,9 +52,9 @@ jobs:
 
       # The store steps are skipped until their secrets are set.
       - name: Submit to the Chrome Web Store
-        if: env.CHROME_EXTENSION_ID != ''
+        if: env.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY != ''
         run: bunx wxt submit --chrome-zip .output/*-chrome.zip
 
       - name: Submit to Firefox Add-ons
-        if: env.FIREFOX_EXTENSION_ID != ''
+        if: env.FIREFOX_JWT_SECRET != ''
         run: bunx wxt submit --firefox-zip .output/*-firefox.zip --firefox-sources-zip .output/*-sources.zip

@@ -9,6 +9,9 @@ stats-*.json
 .wxt
 web-ext.config.ts
 
+# Store credentials written by `wxt submit init`
+.env.submit
+
 # Generated from vendor/charmed-icons by `pnpm generate`
 public/charmed
 src/generated

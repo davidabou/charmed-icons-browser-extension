@@ -184,13 +184,16 @@ git tag v0.2.0
 git push origin main v0.2.0
 ```
 
-Each store step is skipped until its repository secrets are set
-([how to get them](https://wxt.dev/guide/essentials/publishing)):
+Each store step is skipped until its repository secrets are set:
 
-- Chrome Web Store: `CHROME_EXTENSION_ID`, `CHROME_CLIENT_ID`,
-  `CHROME_CLIENT_SECRET`, `CHROME_REFRESH_TOKEN`;
-- Firefox Add-ons: `FIREFOX_EXTENSION_ID` (`charmed-icons@davidabou`),
-  `FIREFOX_JWT_ISSUER`, `FIREFOX_JWT_SECRET`.
+- Chrome Web Store (API v2): `CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL` and
+  `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY`, the `client_email` and `private_key` of a
+  [service account](https://developer.chrome.com/docs/webstore/service-accounts)
+  JSON key, added to the developer dashboard's Account page;
+- Firefox Add-ons: `FIREFOX_JWT_ISSUER` and `FIREFOX_JWT_SECRET`, from
+  [Manage API Keys](https://addons.mozilla.org/developers/addon/api/key/).
+
+The extension and publisher IDs are set in the workflow.
 
 ## 🔍 How it works
 
