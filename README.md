@@ -75,11 +75,12 @@ All four variants from the VS Code theme, recoloured with the upstream palettes.
 
 ## 📦 Installation
 
-<a href="https://chromewebstore.google.com/detail/charmed-icons/fbombchbcidamjmegbfepandepcklbcp"><img src=".github/assets/chrome-web-store.png" alt="Available in the Chrome Web Store" width="206" /></a>
+<a href="https://chromewebstore.google.com/detail/charmed-icons/fbombchbcidamjmegbfepandepcklbcp"><img src=".github/assets/chrome-web-store.png" alt="Available in the Chrome Web Store" height="62" /></a>
+<a href="https://addons.mozilla.org/firefox/addon/charmed-icons/"><img src=".github/assets/firefox-add-ons.svg" alt="Get the add-on for Firefox" height="62" /></a>
 
 Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/charmed-icons/fbombchbcidamjmegbfepandepcklbcp)
-in Chrome, Edge, Brave and other Chromium browsers. The Firefox version is under
-review on addons.mozilla.org; until then, build it and load it unpacked.
+in Chrome, Edge, Brave and other Chromium browsers, or from
+[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/charmed-icons/).
 
 ### From source
 
