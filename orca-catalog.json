@@ -1,0 +1,65 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "Charmed Icons",
+  "owner": "davidabou",
+  "plugins": [
+    {
+      "id": "davidabou.charmed-icons",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/davidabou/charmed-icons-browser-extension.git",
+        "ref": "main",
+        "path": "orca"
+      },
+      "description": "Charmed Icons for Orca's files and folders, in four variants: Base, Light, Soft and Warm.",
+      "categories": [
+        "themes"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "ca5f0f6130a386d1c849093a41948e98e93a6282",
+          "contentHash": "7816af94c406556d90ff160417ac530b87389ef7116e2bbe9f22c13c904bf406",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Charmed Icons",
+          "contributes": [
+            {
+              "kind": "iconThemes",
+              "name": "Charmed Icons Base"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Charmed Icons Light"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Charmed Icons Soft"
+            },
+            {
+              "kind": "iconThemes",
+              "name": "Charmed Icons Warm"
+            }
+          ],
+          "images": {
+            "icon": {
+              "path": "orca/icon.png",
+              "alt": "Charmed Icons",
+              "sha256": "4c55ea77d4ca8eb00cdf6ffa7ba8d16c599c16bb488c5ce63e768ee9c6db516a",
+              "width": 256,
+              "height": 256
+            },
+            "cover": {
+              "path": "orca/cover.png",
+              "alt": "The same file tree with the Base, Light, Soft and Warm icons",
+              "sha256": "c3327929e97a1a23c7c22a19a53d0522e20fad7f26e0539e23af29bf27d90b80",
+              "width": 1600,
+              "height": 1000
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

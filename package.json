@@ -1,7 +1,7 @@
 {
   "name": "charmed-icons-browser-extension",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Charmed Icons for the file browsers of GitHub, GitLab, Gitea and Forgejo",
   "license": "MIT",
