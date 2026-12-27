@@ -112,6 +112,11 @@ package for signing on [addons.mozilla.org](https://addons.mozilla.org/developer
 
 </details>
 
+## 🐋 Orca
+
+The same icons are available as a plugin for the [Orca](https://orca.dev) app: see
+[`orca/`](orca/README.md).
+
 ## ⚙️ Settings
 
 <table>

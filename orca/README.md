@@ -21,6 +21,10 @@ orca plugin validate ./orca
 orca plugin dev load ./orca
 ```
 
+To release a new version, change `version` in `orca-plugin.json`, commit, then add
+the output of `orca plugin release-entry ./orca` to `orca-catalog.json` at the root
+of the repository. Orca lists it on the next `v*` tag.
+
 ## License
 
 MIT. The icons are © Littensy, see [LICENSE.md](LICENSE.md).

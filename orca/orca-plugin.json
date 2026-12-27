@@ -13,6 +13,10 @@
   "license": "MIT",
   "homepage": "https://github.com/davidabou/charmed-icons-browser-extension/tree/main/orca",
   "icon": "icon.png",
+  "cover": {
+    "path": "cover.png",
+    "alt": "The same file tree with the Base, Light, Soft and Warm icons"
+  },
   "engines": {
     "orca": ">=1.4.246"
   },
