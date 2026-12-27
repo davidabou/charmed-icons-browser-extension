@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "charmed-icons",
+  "name": "Charmed Icons",
+  "version": "0.1.0",
+  "description": "Charmed Icons for Orca's files and folders, in four variants: Base, Light, Soft and Warm. Unofficial port of littensy's VS Code theme.",
+  "author": {
+    "name": "davidabou",
+    "url": "https://github.com/davidabou"
+  },
+  "repository": "https://github.com/davidabou/charmed-icons-browser-extension",
+  "license": "MIT",
+  "homepage": "https://github.com/davidabou/charmed-icons-browser-extension/tree/main/orca",
+  "icon": "icon.png",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "iconThemes": [
+      { "id": "charmed-base", "title": "Charmed Icons Base", "path": "themes/base.json" },
+      { "id": "charmed-light", "title": "Charmed Icons Light", "path": "themes/light.json" },
+      { "id": "charmed-soft", "title": "Charmed Icons Soft", "path": "themes/soft.json" },
+      { "id": "charmed-warm", "title": "Charmed Icons Warm", "path": "themes/warm.json" }
+    ]
+  }
+}

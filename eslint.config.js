@@ -5,7 +5,8 @@ export default antfu({
   typescript: true,
   ignores: [
     'vendor/**',
-    '.agents/**'
+    '.agents/**',
+    'orca/themes/**'
   ]
 }, {
   rules: {

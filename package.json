@@ -15,6 +15,7 @@
   },
   "scripts": {
     "generate": "bun scripts/generate-icons.ts",
+    "generate:orca": "bun run generate && bun scripts/generate-orca.ts",
     "dev": "bun run generate && wxt",
     "dev:firefox": "bun run generate && wxt -b firefox",
     "dev:edge": "bun run generate && wxt -b edge",

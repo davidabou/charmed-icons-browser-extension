@@ -1,0 +1,2 @@
+# Orca checks a hash of these files: keep their bytes the same on every OS.
+* -text
